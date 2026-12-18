@@ -14,7 +14,8 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 180
+    # One sentence, inside the 180-character gate, no trailing newline.
+    assert 1 <= len(LINE) <= 180 and LINE.endswith(".")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
